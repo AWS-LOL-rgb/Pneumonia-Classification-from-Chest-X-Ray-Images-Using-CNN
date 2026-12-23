@@ -1,8 +1,8 @@
 <div align="center">
 
-# Pneumonia Classification from Chest X-Ray Images Using CNN
+<img src="assets/hero_banner.png" alt="CXRNet — Pneumonia Classification from Chest X-Ray Images Using CNN" width="100%" />
 
-**CXRNet — A 100% From-Scratch Binary Chest Radiograph Classifier Across Pediatric & Adult Cohorts**
+<br/>
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.11%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![ONNX](https://img.shields.io/badge/ONNX-Supported-005CED?logo=onnx&logoColor=white)](#repository-structure)
