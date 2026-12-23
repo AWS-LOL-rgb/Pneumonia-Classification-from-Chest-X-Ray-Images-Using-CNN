@@ -5,7 +5,7 @@
 **CXRNet — A 100% From-Scratch Binary Chest Radiograph Classifier Across Pediatric & Adult Cohorts**
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.11%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![ONNX](https://img.shields.io/badge/ONNX-Exported-005CED?logo=onnx&logoColor=white)](model/model.onnx)
+[![ONNX](https://img.shields.io/badge/ONNX-Supported-005CED?logo=onnx&logoColor=white)](#repository-structure)
 [![Parameters](https://img.shields.io/badge/Params-5.64M-0F766E)](model/src/models.py)
 [![Test AUROC](https://img.shields.io/badge/Locked%20Test%20AUROC-0.9658-2DD4BF)](#evaluation-results)
 [![CheXpert AUROC](https://img.shields.io/badge/Stanford%20CheXpert-0.8378-F59E0B)](#external-unseen-generalization)
@@ -28,7 +28,7 @@
 - **High Performance & Calibration:** Achieves **`0.9658` Pooled AUROC** (`90.36%` Accuracy, `90.39%` Balanced Accuracy, `ECE = 0.0345`) on the locked `n = 6,580` test set (`0.9639 ± 0.0028` across 3 independent seeds).
 - **True Unseen External Testing:** Evaluated zero-shot on **`400` balanced frontal images from Stanford CheXpert** (`0` SHA-256 overlap): **`0.8378` AUROC** (`0.8390 ± 0.0037` across 3 seeds), plus **`0.7805` AUROC** on Leave-One-Hospital-Out (`LOHO_no_HWCMC`).
 - **Shortcut-Resistant Engineering:** Direct `224×224` resize (no letterbox zero-padding), `P1–P99` clipping + train-only `Z-score`, `BlurPool2d` anti-aliased downsampling, `14×14` final spatial feature map with **`CBAM` (Channel + Spatial Attention)**, horizontal flip strictly **disabled** to preserve cardiac asymmetry, and `Mixup` / `Cutout` / synthetic black-bar augmentation.
-- **Ready-to-Use Weights Included:** Both **`model/checkpoint.pth`** (`21.68 MB`) and **`model/model.onnx`** (`21.51 MB`) are included directly in this repository alongside standalone CLI inference (`model/predict.py`).
+- **Full Codebase & Reproducible Inference:** Includes complete architecture, training, preprocessing, calibration, and evaluation source code (`model/src/`) plus standalone CLI inference (`model/predict.py`). Trained weights (`checkpoint.pth`, `21.68 MB`, SHA-256 `6316107bd952887039d9c47cb045a7847a21a43ad6c79e42cd699d8e3d299736`, and `model.onnx`, `21.51 MB`) are planned to be attached as a Release asset (`v1.0.0`).
 
 ---
 
@@ -135,8 +135,6 @@ flowchart LR
 
 ```text
 ├── model/
-│   ├── checkpoint.pth                     # Trained PyTorch weights (21.68 MB, seed=20261207)
-│   ├── model.onnx                         # Exported ONNX model (21.51 MB)
 │   ├── model_meta.json                    # Normalization stats, temperature & threshold
 │   ├── lock.json                          # Full training config, history & SHA-256 checksum
 │   ├── family_summary.json                # 3-seed validation selection summary
