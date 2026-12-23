@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Datasets (excluded due to size and dataset licenses)
+Train/
+Validation/
+Test/
+Full_Dataset/
+External_Test_Stanford/
+*.dcm
+*.dicom
+*.npy
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
