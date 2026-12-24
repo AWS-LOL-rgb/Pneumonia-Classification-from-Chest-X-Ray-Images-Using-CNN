@@ -10,13 +10,14 @@
 [![Test AUROC](https://img.shields.io/badge/Locked%20Test%20AUROC-0.9658-2DD4BF)](#evaluation-results)
 [![CheXpert AUROC](https://img.shields.io/badge/Stanford%20CheXpert-0.8378-F59E0B)](#external-unseen-generalization)
 [![From Scratch](https://img.shields.io/badge/Training-100%25%20From%20Scratch-38BDF8)](#architecture-overview)
-[![Type](https://img.shields.io/badge/Type-Course%20Assignment%20(Educational)-F59E0B)](#)
+[![Type](https://img.shields.io/badge/Type-Course%20Project-F59E0B)](#)
+[![Workflow](https://img.shields.io/badge/Built%20With-AI%20Assistance-818CF8)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-94A3B8)](LICENSE)
 
 </div>
 
-> [!WARNING]
-> **Student Course Assignment — Not a Real-World / Clinical System:** Although substantial time and effort went into curating the datasets, training from scratch, and running thorough evaluations, **this repository is strictly a university Deep Learning course assignment** (`Department of Intelligent Medical Systems`) created for educational learning only. It is **not** a production-ready tool, is **not** clinically validated, and **must not** be relied upon for medical decisions, screening, or diagnosis.
+> [!NOTE]
+> **Course Project & Transparency Note:** This repository is a university **Deep Learning** course project (`Department of Intelligent Medical Systems`) created strictly for educational purposes, not for clinical use. It is also worth noting that this project—including its codebase, experiments, and documentation—was built with **AI assistance**.
 
 > [!IMPORTANT]
 > **Strict Project Constraints:** This model is strictly **binary** (**`0 = Normal`** vs. **`1 = Pneumonia`** only; non-pneumonia thoracic diseases are excluded), trained **100% from scratch** with random `Kaiming / Xavier` initialization (**zero transfer learning** — no `ImageNet`, `ResNet`, `DenseNet`, or `PadChest`), and uses **zero auxiliary lung-segmentation or AI cropping models**.
