@@ -1,0 +1,96 @@
+{
+  "n_total": 31993,
+  "bank_shape": [
+    31993,
+    224,
+    224
+  ],
+  "bank_dtype": "uint8",
+  "bank_sha256": "3d169514c59e5d1730bd958f6d25091143f1d2ce5efc66b8cfbdb4a5e113d90a",
+  "cohort_csv_sha256": "5e1c05ab61fc2bec55f5c835f8d9268143f628afff83e90219d7b7fc6a4ceb29",
+  "legacy_integrity_before_exists": true,
+  "legacy_integrity_after_exists": true,
+  "overlaps": {
+    "patient_group": {
+      "tr_va": 0,
+      "tr_te": 0,
+      "va_te": 0
+    },
+    "file_sha256": {
+      "tr_va": 0,
+      "tr_te": 0,
+      "va_te": 0
+    }
+  },
+  "partitions": {
+    "test": {
+      "count": 6580,
+      "sum": 3369
+    },
+    "train": {
+      "count": 22695,
+      "sum": 12311
+    },
+    "validation": {
+      "count": 2718,
+      "sum": 1468
+    }
+  },
+  "age_groups": {
+    "test::Adult": {
+      "count": 3232,
+      "sum": 1331
+    },
+    "test::Child": {
+      "count": 3347,
+      "sum": 2038
+    },
+    "test::RSNA_noage": {
+      "count": 1,
+      "sum": 0
+    },
+    "train::Adult": {
+      "count": 11375,
+      "sum": 4769
+    },
+    "train::Child": {
+      "count": 11317,
+      "sum": 7541
+    },
+    "train::RSNA_noage": {
+      "count": 3,
+      "sum": 1
+    },
+    "validation::Adult": {
+      "count": 1300,
+      "sum": 530
+    },
+    "validation::Child": {
+      "count": 1418,
+      "sum": 938
+    }
+  },
+  "trim_stats_by_source": {
+    "Dhaka": {
+      "mean_keep_frac": 0.9999629259109497,
+      "pct_trimmed_gt_1pct": 0.1544163063619518
+    },
+    "Guangzhou": {
+      "mean_keep_frac": 0.9946804046630859,
+      "pct_trimmed_gt_1pct": 10.6311706629055
+    },
+    "HWCMC": {
+      "mean_keep_frac": 1.0,
+      "pct_trimmed_gt_1pct": 0.0
+    },
+    "RSNA": {
+      "mean_keep_frac": 0.9879627227783203,
+      "pct_trimmed_gt_1pct": 17.113597348013972
+    },
+    "VinDr": {
+      "mean_keep_frac": 0.9981571435928345,
+      "pct_trimmed_gt_1pct": 0.8323424494649228
+    }
+  },
+  "build_seconds": 1306.17
+}

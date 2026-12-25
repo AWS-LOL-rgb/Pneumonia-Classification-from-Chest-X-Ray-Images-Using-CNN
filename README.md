@@ -30,7 +30,7 @@
 - **High Performance & Calibration:** Achieves **`0.9658` Pooled AUROC** (`90.36%` Accuracy, `90.39%` Balanced Accuracy, `ECE = 0.0345`) on the locked `n = 6,580` test set (`0.9639 ± 0.0028` across 3 independent seeds).
 - **True Unseen External Testing:** Evaluated zero-shot on **`400` balanced frontal images from Stanford CheXpert** (`0` SHA-256 overlap): **`0.8378` AUROC** (`0.8390 ± 0.0037` across 3 seeds), plus **`0.7805` AUROC** on Leave-One-Hospital-Out (`LOHO_no_HWCMC`).
 - **Shortcut-Resistant Engineering:** Direct `224×224` resize (no letterbox zero-padding), `P1–P99` clipping + train-only `Z-score`, `BlurPool2d` anti-aliased downsampling, `14×14` final spatial feature map with **`CBAM` (Channel + Spatial Attention)**, horizontal flip strictly **disabled** to preserve cardiac asymmetry, and `Mixup` / `Cutout` / synthetic black-bar augmentation.
-- **Full Codebase & Reproducible Inference:** Includes complete architecture, training, preprocessing, calibration, and evaluation source code (`model/src/`) plus standalone CLI inference (`model/predict.py`). Trained weights (`checkpoint.pth`, `21.68 MB`, SHA-256 `6316107bd952887039d9c47cb045a7847a21a43ad6c79e42cd699d8e3d299736`, and `model.onnx`, `21.51 MB`) are planned to be attached as a Release asset (`v1.0.0`).
+- **Full Codebase, Weights, Viewer & Datasets:** Includes complete architecture, training, preprocessing, calibration, and evaluation source code (`model/src/`), final trained weights (`model/checkpoint.pth`, `21.68 MB`, SHA-256 `6316107bd952887039d9c47cb045a7847a21a43ad6c79e42cd699d8e3d299736`, and `model/model.onnx`, `21.51 MB`), cohort manifest (`model/manifests/cohort_v9.csv`), standalone CLI & GUI inference (`model/predict.py`, `app/cxr_viewer.py`), and the processed `224×224` V10 datasets (`dataset/`).
 
 ---
 
@@ -136,7 +136,19 @@ flowchart LR
 ## Repository Structure
 
 ```text
+├── app/
+│   └── cxr_viewer.py                      # Lightweight zero-CSV GUI inference viewer
+├── dataset/
+│   ├── Train/                             # 22,695 processed 224×224 PNGs + labels.csv
+│   ├── Validation/                        # 2,718 processed 224×224 PNGs + labels.csv
+│   ├── Test/                              # 6,580 processed 224×224 PNGs + labels.csv
+│   └── External_Stanford/                 # 400 Stanford CheXpert JPEGs + labels.csv
 ├── model/
+│   ├── checkpoint.pth                     # Final V10 PyTorch weights (21.68 MB, seed 20261207)
+│   ├── model.onnx                         # Exported ONNX graph (21.51 MB)
+│   ├── manifests/
+│   │   ├── cohort_v9.csv                  # Exact 31,993-image cohort manifest
+│   │   └── data_receipt_v9.json           # Dataset integrity receipt
 │   ├── model_meta.json                    # Normalization stats, temperature & threshold
 │   ├── lock.json                          # Full training config, history & SHA-256 checksum
 │   ├── family_summary.json                # 3-seed validation selection summary
@@ -179,13 +191,16 @@ python model/predict.py --image path/to/chest_xray.png
 
 # Structured JSON output
 python model/predict.py --image path/to/chest_xray.dcm --json
+
+# Launch the lightweight zero-CSV GUI viewer
+python app/cxr_viewer.py
 ```
 
 ---
 
-## Datasets (Not Redistributed in This Repo)
+## Datasets Included (V10 Processed 224×224 Cohort)
 
-Due to storage size and dataset licensing terms, raw medical images are not hosted here. The **`31,993`** internal binary images (`Train: 22,695` · `Validation: 2,718` · `Test: 6,580`) and `400` external evaluation images were curated from these six public sources:
+The exact **`31,993`** processed `224×224` binary PNGs (`dataset/Train: 22,695` · `dataset/Validation: 2,718` · `dataset/Test: 6,580`) and **`400`** external evaluation JPEGs (`dataset/External_Stanford`) used in V10 are included directly in this repository, curated from these six public sources:
 
 1. **Guangzhou Pediatric CXR (Kermany et al., 2018):** [Kaggle](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia) · [Mendeley Data v2](https://data.mendeley.com/datasets/rscbjbr9sj/2)
 2. **Dhaka Pediatric CXR (`BDCXR-3257`):** [Figshare DOI: `10.6084/m9.figshare.32086362.v1`](https://doi.org/10.6084/m9.figshare.32086362.v1)

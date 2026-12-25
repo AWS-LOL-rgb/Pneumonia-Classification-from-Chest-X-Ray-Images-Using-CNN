@@ -6,14 +6,9 @@ __pycache__/
 venv/
 *.egg-info/
 
-# Datasets (excluded due to size and dataset licenses)
-Train/
-Validation/
-Test/
+# Excluded duplicates / local docs / runtime
 Full_Dataset/
-External_Test_Stanford/
-*.dcm
-*.dicom
+Docs/
 *.npy
 
 # OS / IDE
